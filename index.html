@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Digital Impact Solutions</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Agencia de marketing en Santo Domingo Este: manejo de redes sociales, publicidad digital, creación de contenido y diseño gráfico. Cotiza por WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&family=DM+Sans:opsz,wght@9..40,400..700&display=swap" rel="stylesheet">
+<style>
+/* Plan: un solo mundo visual tomado del logo. Telón rojo vino en el hero,
+   bloques alternos papel / negro, titulares anchos y pesados como el wordmark. */
+:root{
+  color-scheme: light;
+  --wine:#6d0f20;
+  --wine-deep:#3b0911;
+  --wine-bright:#9b1c33;
+  --ink:#140c0d;
+  --paper:#f6f2f0;
+  --mute:#6f6264;
+  --line:rgba(20,12,13,.14);
+  --line-inv:rgba(255,255,255,.18);
+  --display:"Archivo","Arial Black",Impact,sans-serif;
+  --body:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --wrap:1120px;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:var(--display);font-stretch:118%;font-weight:900;line-height:1.02;margin:0;text-wrap:balance;text-transform:uppercase;letter-spacing:-.01em}
+h1{font-size:clamp(2.3rem,7.2vw,5rem)}
+h2{font-size:clamp(1.7rem,4.4vw,3rem)}
+h3{font-size:1.05rem;letter-spacing:.01em}
+p{margin:0}
+.eyebrow{font-family:var(--display);font-stretch:112%;font-weight:600;font-size:.74rem;letter-spacing:.2em;text-transform:uppercase}
+.lead{font-size:1.14rem;max-width:56ch}
+section{padding:76px 0}
+:focus-visible{outline:3px solid var(--wine-bright);outline-offset:3px}
+.dark :focus-visible,.hero :focus-visible{outline-color:#fff}
+
+/* botones */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-family:var(--display);font-stretch:110%;font-weight:700;font-size:.86rem;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;padding:16px 22px;border:2px solid transparent;border-radius:2px;cursor:pointer;transition:transform .15s,background .15s,color .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn-white{background:#fff;color:var(--ink)}
+.btn-wine{background:var(--wine);color:#fff}
+.btn-wine:hover{background:var(--wine-bright)}
+.btn-ghost{border-color:currentColor;background:transparent;color:inherit}
+.btn svg{width:18px;height:18px;flex:none}
+
+/* cabecera */
+header{position:sticky;top:0;z-index:20;background:var(--ink);color:#fff;border-bottom:1px solid var(--line-inv)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;height:66px}
+.bar img{height:34px;width:auto}
+nav{display:flex;gap:26px;font-size:.92rem}
+nav a{text-decoration:none;opacity:.8}
+nav a:hover{opacity:1}
+.bar .btn{padding:11px 16px;font-size:.74rem}
+@media(max-width:820px){nav{display:none}}
+
+/* hero: telón */
+.hero{position:relative;color:#fff;overflow:hidden;
+  background:
+    linear-gradient(180deg,rgba(20,12,13,.25) 0%,rgba(20,12,13,0) 30%,rgba(20,12,13,.78) 100%),
+    repeating-linear-gradient(90deg,rgba(0,0,0,.34) 0 3px,rgba(0,0,0,0) 3px 11px,rgba(255,255,255,.05) 11px 13px,rgba(0,0,0,0) 13px 26px),
+    radial-gradient(ellipse at 78% 38%,var(--wine-bright) 0%,var(--wine) 34%,var(--wine-deep) 78%);
+  padding:84px 0 0}
+.hero-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:40px;align-items:end}
+.hero-copy{padding-bottom:84px;display:grid;gap:26px}
+.hero .lead{color:rgba(255,255,255,.88)}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px}
+.hero-meta{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:.9rem;color:rgba(255,255,255,.78);padding-top:6px}
+.hero-meta span::before{content:"";display:inline-block;width:6px;height:6px;background:#fff;margin-right:9px;vertical-align:middle}
+.hero-iso{justify-self:end;align-self:center;width:min(300px,100%);opacity:.94;padding-bottom:84px}
+@media(max-width:820px){.hero{padding-top:56px}.hero-grid{grid-template-columns:1fr}.hero-iso{display:none}.hero-copy{padding-bottom:60px}}
+
+/* servicios */
+.head{display:grid;gap:14px;margin-bottom:40px}
+.head .eyebrow{color:var(--wine)}
+.dark .head .eyebrow,.clients .head .eyebrow{color:#e3b9c0}
+.services{display:grid;grid-template-columns:repeat(3,1fr);border-top:2px solid var(--ink);border-left:1px solid var(--line)}
+.svc{padding:26px 22px 30px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);display:grid;gap:12px;align-content:start}
+.svc .n{font-family:var(--display);font-weight:900;font-stretch:120%;color:var(--wine);font-size:.8rem;letter-spacing:.14em}
+.svc p{color:var(--mute);font-size:.98rem}
+@media(max-width:820px){.services{grid-template-columns:1fr}}
+
+/* proceso */
+.dark{background:var(--ink);color:#fff}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;counter-reset:s}
+.step{padding:22px 20px 6px 0;border-top:2px solid #fff;margin-right:20px;display:grid;gap:10px;align-content:start;counter-increment:s}
+.step::before{content:"0" counter(s);font-family:var(--display);font-weight:900;font-stretch:125%;font-size:2.4rem;line-height:1;color:var(--wine-bright)}
+.step p{color:rgba(255,255,255,.72);font-size:.96rem}
+@media(max-width:820px){.steps{grid-template-columns:1fr 1fr;row-gap:30px}}
+@media(max-width:460px){.steps{grid-template-columns:1fr}.step{margin-right:0}}
+
+/* clientes */
+.clients{background:var(--wine-deep);color:#fff;
+  background-image:repeating-linear-gradient(90deg,rgba(0,0,0,.28) 0 3px,rgba(0,0,0,0) 3px 26px)}
+.client-list{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--line-inv)}
+.client{padding:30px 22px 30px 0;border-bottom:1px solid var(--line-inv);display:grid;gap:8px}
+.client b{font-family:var(--display);font-stretch:120%;font-weight:900;font-size:clamp(1.3rem,2.6vw,1.8rem);text-transform:uppercase;line-height:1.05}
+.client span{font-size:.92rem;color:rgba(255,255,255,.74)}
+.clients .note{margin-top:26px;font-size:.95rem;color:rgba(255,255,255,.74);max-width:60ch}
+@media(max-width:820px){.client-list{grid-template-columns:1fr}}
+
+/* leyni */
+.about{display:grid;grid-template-columns:.8fr 1.2fr;gap:52px;align-items:center}
+.about figure{margin:0;position:relative}
+.about figure img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 12%}
+.about figure::after{content:"";position:absolute;inset:14px -14px -14px 14px;border:2px solid var(--wine);z-index:-1}
+.about-copy{display:grid;gap:20px}
+.role{font-family:var(--display);font-stretch:112%;font-weight:600;font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:var(--wine)}
+.values{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:6px 0 0}
+.values li{border:1.5px solid var(--ink);padding:7px 13px;font-size:.84rem;font-weight:600}
+@media(max-width:820px){.about{grid-template-columns:1fr;gap:38px}.about figure{max-width:420px}}
+
+/* formulario */
+.form-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:52px;align-items:start}
+.form-side{display:grid;gap:22px}
+.form-side .lead{color:rgba(255,255,255,.8)}
+.facts{display:grid;gap:14px;margin:6px 0 0;padding:0;list-style:none;font-size:.96rem}
+.facts li{display:grid;grid-template-columns:104px 1fr;gap:12px;padding-top:14px;border-top:1px solid var(--line-inv)}
+.facts b{font-family:var(--display);font-stretch:112%;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:#e3b9c0;font-weight:600;padding-top:3px}
+form{background:var(--paper);color:var(--ink);padding:30px 26px;display:grid;gap:16px;grid-template-columns:1fr 1fr}
+.f{display:grid;gap:6px}
+.f.full{grid-column:1/-1}
+label{font-size:.82rem;font-weight:700}
+label i{font-style:normal;font-weight:400;color:var(--mute)}
+input,select,textarea{font:inherit;font-size:1rem;padding:13px 12px;border:1.5px solid rgba(20,12,13,.3);border-radius:2px;background:#fff;color:var(--ink);width:100%}
+textarea{min-height:104px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--wine);box-shadow:0 0 0 3px rgba(109,15,32,.16)}
+.consent{grid-column:1/-1;display:flex;gap:10px;align-items:flex-start;font-size:.86rem;font-weight:400;color:var(--mute)}
+.consent input{width:18px;height:18px;margin-top:3px;flex:none;accent-color:var(--wine)}
+form .btn{grid-column:1/-1}
+.msg{grid-column:1/-1;font-size:.92rem;padding:12px 14px;border-left:4px solid var(--wine);background:#fff}
+.msg[hidden]{display:none}
+.done{grid-column:1/-1;display:grid;gap:16px;padding:14px 0}
+.done[hidden]{display:none}
+.done h3{font-size:1.4rem}
+@media(max-width:820px){.form-grid{grid-template-columns:1fr;gap:34px}form{grid-template-columns:1fr;padding:24px 18px}}
+
+/* pie */
+footer{background:var(--ink);color:rgba(255,255,255,.74);border-top:1px solid var(--line-inv);padding:34px 0 96px;font-size:.9rem}
+.foot{display:flex;flex-wrap:wrap;gap:18px 30px;align-items:center;justify-content:space-between}
+.foot img{height:30px;width:auto}
+.foot nav{display:flex}
+
+/* botón flotante y diálogo */
+.float{position:fixed;right:16px;bottom:16px;z-index:30;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+dialog{border:0;padding:0;width:min(440px,calc(100% - 32px));background:var(--paper);color:var(--ink)}
+dialog::backdrop{background:rgba(20,12,13,.72)}
+dialog form{grid-template-columns:1fr;padding:26px 22px}
+.dlg-head{display:flex;justify-content:space-between;align-items:start;gap:12px}
+.dlg-head h3{font-size:1.2rem}
+.x{background:none;border:0;font-size:1.5rem;line-height:1;cursor:pointer;padding:2px 6px;color:var(--ink)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}.btn:hover{transform:none}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a href="#inicio" aria-label="Digital Impact Solutions, inicio"><img src="img/logo-white.png" alt="Digital Impact Solutions"></a>
+    <nav aria-label="Secciones">
+      <a href="#servicios">Servicios</a>
+      <a href="#proceso">Cómo trabajamos</a>
+      <a href="#clientes">Clientes</a>
+      <a href="#nosotros">Nosotros</a>
+      <a href="#cotizar">Cotizar</a>
+    </nav>
+    <button class="btn btn-white" type="button" data-wa>WhatsApp</button>
+  </div>
+</header>
+
+<main>
+<div class="hero" id="inicio">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow">Agencia de marketing · Santo Domingo, RD</p>
+      <h1>Impulsamos marcas con estrategia y creatividad</h1>
+      <p class="lead">Ayudamos a emprendedores y empresas a crecer en redes sociales, vender más y posicionar su marca con contenido creativo y publicidad enfocada en resultados.</p>
+      <div class="cta-row">
+        <a class="btn btn-white" href="#cotizar">Cotiza con nosotros</a>
+        <button class="btn btn-ghost" type="button" data-wa>
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.700 6.700 0 0 1-3.300-2.900c-.3-.4.300-.4.700-1.300.100-.2 0-.3 0-.5l-.8-1.800c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.100-.7.300-.2.300-.9.900-.9 2.200s.900 2.500 1.100 2.700c.100.200 1.800 2.800 4.500 3.900 1.700.7 2.300.7 3.100.6.500-.1 1.500-.6 1.700-1.200.2-.600.200-1.100.100-1.200 0-.100-.200-.200-.500-.300Z"/></svg>
+          Asesoría gratis
+        </button>
+      </div>
+      <div class="hero-meta"><span>Estrategia digital</span><span>Contenido</span><span>Publicidad</span></div>
+    </div>
+    <img class="hero-iso" src="img/iso-white.png" alt="">
+  </div>
+</div>
+
+<section id="servicios">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">Servicios</p>
+      <h2>Lo que hacemos por tu marca</h2>
+    </div>
+    <div class="services">
+      <article class="svc"><span class="n">01</span><h3>Manejo de redes sociales</h3><p>Planificamos, publicamos y atendemos tus perfiles con un calendario mensual, para que tu marca esté presente sin que tengas que ocuparte tú.</p></article>
+      <article class="svc"><span class="n">02</span><h3>Publicidad digital</h3><p>Campañas en Meta Ads (Instagram y Facebook) con objetivo, público y presupuesto definidos, y un reporte de lo que generó cada peso invertido.</p></article>
+      <article class="svc"><span class="n">03</span><h3>Creación de contenido</h3><p>Ideas, guiones, fotos y video pensados para tu audiencia. Producimos las piezas que tu marca necesita para comunicar y vender.</p></article>
+      <article class="svc"><span class="n">04</span><h3>Diseño gráfico</h3><p>Artes para redes, promociones y materiales de venta con una línea visual coherente en todo lo que publicas.</p></article>
+      <article class="svc"><span class="n">05</span><h3>Branding</h3><p>Definimos cómo se ve y cómo habla tu marca: identidad, tono y lineamientos para que se reconozca en cualquier canal.</p></article>
+      <article class="svc"><span class="n">06</span><h3>Estrategia digital</h3><p>Un plan claro antes de publicar: a quién le hablas, qué ofreces, en qué canales y cómo vas a medir si funciona.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="dark" id="proceso">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">Cómo trabajamos</p>
+      <h2>De la primera conversación al primer mes</h2>
+    </div>
+    <div class="steps">
+      <div class="step"><h3>Nos cuentas</h3><p>Llenas el formulario o nos escribes por WhatsApp. Te responde una persona del equipo.</p></div>
+      <div class="step"><h3>Reunión</h3><p>Conversamos sobre tu negocio, tus objetivos y lo que has probado hasta ahora.</p></div>
+      <div class="step"><h3>Propuesta</h3><p>Recibes una propuesta con el servicio, el alcance y la inversión. Sin letra pequeña.</p></div>
+      <div class="step"><h3>Arranque</h3><p>Completas un brief corto, nos entregas accesos y materiales, y empezamos con fechas y responsables.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="clients" id="clientes">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">Clientes</p>
+      <h2>Marcas con las que trabajamos</h2>
+    </div>
+    <div class="client-list" id="clientList"></div>
+    <p class="note">Cada marca tiene un punto de partida distinto. Por eso empezamos por entender el negocio antes de proponer un plan.</p>
+  </div>
+</section>
+
+<section id="nosotros">
+  <div class="wrap about">
+    <figure><img src="img/leyni-1.jpg" alt="Leyni Del Rosario Mercedes, CEO de Digital Impact Solutions" width="900" height="1145"></figure>
+    <div class="about-copy">
+      <p class="role">CEO y estratega de marketing digital</p>
+      <h2>Leyni Del Rosario</h2>
+      <p class="lead">Leyni fundó Digital Impact Solutions con una convicción: su trabajo es ayudar a otros a crecer. Desde la agencia acompaña a negocios y emprendedores a convertir ideas en marcas y objetivos en resultados.</p>
+      <p>Dirige la estrategia de cada cuenta y cuida que el cliente entienda qué se hace, por qué se hace y qué se logró. La meta de la agencia es ser una referencia del marketing digital en República Dominicana.</p>
+      <ul class="values" aria-label="Valores de la agencia">
+        <li>Claridad</li><li>Cercanía</li><li>Estrategia</li><li>Intención</li><li>Resultados honestos</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="dark" id="cotizar">
+  <div class="wrap form-grid">
+    <div class="form-side">
+      <p class="eyebrow" style="color:#e3b9c0">Cotiza</p>
+      <h2>Cuéntanos de tu marca</h2>
+      <p class="lead">Completa el formulario y te contactamos para coordinar una reunión. La asesoría inicial no tiene costo.</p>
+      <ul class="facts">
+        <li><b>WhatsApp</b><span>(829) 264-4819</span></li>
+        <li><b>Correo</b><span><a href="mailto:digitalimpact@gmail.com">digitalimpact@gmail.com</a></span></li>
+        <li><b>Oficina</b><span>C. Club de Leones, Santo Domingo Este 11011</span></li>
+        <li><b>Horario</b><span>Lunes a viernes, 9:00 a.m. a 6:00 p.m.<br>Sábados, 9:30 a.m. a 12:00 p.m.</span></li>
+        <li><b>Redes</b><span><a href="https://www.instagram.com/digitalimpactsolutions_/" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.facebook.com/profile.php?id=61559086152989" target="_blank" rel="noopener">Facebook</a> · <a href="https://maps.app.goo.gl/VJ8LS2qaJoaXBFcH8" target="_blank" rel="noopener">Google Maps</a></span></li>
+      </ul>
+    </div>
+
+    <form id="leadForm" novalidate>
+      <div class="f"><label for="nombre">Nombre y apellido</label><input id="nombre" name="nombre" autocomplete="name" required></div>
+      <div class="f"><label for="empresa">Empresa o marca</label><input id="empresa" name="empresa" autocomplete="organization" required></div>
+      <div class="f"><label for="telefono">Teléfono / WhatsApp</label><input id="telefono" name="telefono" type="tel" inputmode="tel" autocomplete="tel" placeholder="809 000 0000" required></div>
+      <div class="f"><label for="correo">Correo electrónico</label><input id="correo" name="correo" type="email" autocomplete="email" required></div>
+      <div class="f"><label for="servicio">Servicio de interés</label>
+        <select id="servicio" name="servicio" required>
+          <option value="">Selecciona</option>
+          <option>Manejo de redes sociales</option><option>Publicidad digital</option><option>Creación de contenido</option><option>Diseño gráfico</option><option>Branding</option><option>Estrategia digital</option><option>No estoy seguro, necesito asesoría</option>
+        </select></div>
+      <div class="f"><label for="tipo">Tipo de empresa</label>
+        <select id="tipo" name="tipo" required>
+          <option value="">Selecciona</option>
+          <option>Emprendimiento</option><option>Comercio o tienda</option><option>Restaurante o alimentos</option><option>Salud y belleza</option><option>Servicios profesionales</option><option>Inmobiliaria o construcción</option><option>Eventos</option><option>Otro</option>
+        </select></div>
+      <div class="f"><label for="web">Página web o redes <i>(opcional)</i></label><input id="web" name="web" placeholder="@tumarca o tumarca.com"></div>
+      <div class="f"><label for="presupuesto">Presupuesto mensual estimado <i>(opcional)</i></label>
+        <select id="presupuesto" name="presupuesto">
+          <option value="">Prefiero conversarlo</option>
+          <option>Menos de RD$15,000</option><option>RD$15,000 a RD$30,000</option><option>RD$30,000 a RD$60,000</option><option>Más de RD$60,000</option>
+        </select></div>
+      <div class="f full"><label for="mensaje">¿Qué necesitas lograr?</label><textarea id="mensaje" name="mensaje" required></textarea></div>
+      <label class="consent" for="acepto"><input id="acepto" name="acepto" type="checkbox" required><span>Autorizo a Digital Impact Solutions a usar estos datos para contactarme sobre mi solicitud, conforme a la Ley 172-13 de protección de datos personales.</span></label>
+      <p class="msg" id="formMsg" role="alert" hidden></p>
+      <button class="btn btn-wine" type="submit" id="formBtn">Enviar solicitud</button>
+      <div class="done" id="formDone" hidden>
+        <h3 id="doneTitle">Solicitud recibida</h3>
+        <p id="doneText"></p>
+        <a class="btn btn-wine" id="doneWa" target="_blank" rel="noopener">Continuar en WhatsApp</a>
+      </div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <img src="img/logo-white.png" alt="Digital Impact Solutions">
+    <span>Agencia de marketing · Santo Domingo Este, República Dominicana</span>
+    <span>© <span id="yr">2026</span> Digital Impact Solutions</span>
+  </div>
+</footer>
+
+<button class="btn btn-wine float" type="button" data-wa>
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Z"/></svg>
+  Escríbenos
+</button>
+
+<dialog id="waDlg" aria-labelledby="waTitle">
+  <form id="waForm" novalidate>
+    <div class="dlg-head">
+      <h3 id="waTitle">Antes de abrir WhatsApp</h3>
+      <button class="x" type="button" id="waClose" aria-label="Cerrar">×</button>
+    </div>
+    <p style="font-size:.94rem;color:var(--mute)">Dos datos para atenderte por tu nombre y no perder tu mensaje.</p>
+    <div class="f"><label for="waNombre">Nombre</label><input id="waNombre" autocomplete="name" required></div>
+    <div class="f"><label for="waTel">Tu WhatsApp</label><input id="waTel" type="tel" inputmode="tel" autocomplete="tel" placeholder="809 000 0000" required></div>
+    <div class="f"><label for="waServicio">¿Qué te interesa?</label>
+      <select id="waServicio">
+        <option>Asesoría gratis</option><option>Manejo de redes sociales</option><option>Publicidad digital</option><option>Creación de contenido</option><option>Diseño gráfico</option><option>Branding</option>
+      </select></div>
+    <p class="msg" id="waMsg" role="alert" hidden></p>
+    <button class="btn btn-wine" type="submit" id="waBtn">Continuar a WhatsApp</button>
+    <a class="btn btn-wine" id="waGo" target="_blank" rel="noopener" hidden>Abrir WhatsApp</a>
+  </form>
+</dialog>
+
+<script>
+/* ---------- Configuración ---------- */
+const CFG = {
+  whatsapp: "18292644819",
+  // Se completan al conectar la base de datos del embudo (Supabase).
+  supabaseUrl: "",
+  supabaseKey: ""
+};
+const CLIENTES = [
+  { nombre: "Index Condo", trabajo: "Marketing y contenido" },
+  { nombre: "Yomagic Fiesta", trabajo: "Publicidad en Meta Ads" },
+  { nombre: "Delisid", trabajo: "Manejo de redes sociales" }
+];
+
+const $ = id => document.getElementById(id);
+$("yr").textContent = new Date().getFullYear();
+$("clientList").innerHTML = CLIENTES.map(c =>
+  `<div class="client"><b>${c.nombre}</b><span>${c.trabajo}</span></div>`).join("");
+
+const waUrl = text => `https://wa.me/${CFG.whatsapp}?text=${encodeURIComponent(text)}`;
+const digits = s => (s || "").replace(/\D/g, "");
+
+/* Guarda el prospecto en el embudo. Devuelve true solo si quedó guardado. */
+async function saveLead(lead) {
+  if (!CFG.supabaseUrl || !CFG.supabaseKey) return false;
+  try {
+    const r = await fetch(`${CFG.supabaseUrl}/rest/v1/rpc/create_lead`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", apikey: CFG.supabaseKey, Authorization: `Bearer ${CFG.supabaseKey}` },
+      body: JSON.stringify({ p: lead })
+    });
+    return r.ok;
+  } catch (_) { return false; }
+}
+function tracking() {
+  let q = {};
+  try { const u = new URLSearchParams(location.search); ["utm_source","utm_medium","utm_campaign"].forEach(k => { if (u.get(k)) q[k] = u.get(k); }); } catch (_) {}
+  return { ...q, referrer: document.referrer || null, pagina: location.pathname };
+}
+function show(el, text) { el.textContent = text; el.hidden = false; }
+
+/* ---------- Formulario principal ---------- */
+$("leadForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  const f = e.target, msg = $("formMsg"); msg.hidden = true;
+  const v = n => f.elements[n].value.trim();
+  if (!v("nombre") || !v("empresa") || !v("servicio") || !v("tipo") || !v("mensaje")) return show(msg, "Completa los campos obligatorios para poder cotizarte.");
+  if (digits(v("telefono")).length < 10) return show(msg, "Escribe tu teléfono con código de área, por ejemplo 809 000 0000.");
+  if (!/^\S+@\S+\.\S+$/.test(v("correo"))) return show(msg, "Revisa el correo electrónico: parece incompleto.");
+  if (!f.elements.acepto.checked) return show(msg, "Marca la casilla de autorización para poder contactarte.");
+
+  const lead = { nombre: v("nombre"), empresa: v("empresa"), telefono: v("telefono"), correo: v("correo"), servicio: v("servicio"),
+    tipo_empresa: v("tipo"), web_redes: v("web") || null, presupuesto: v("presupuesto") || null, mensaje: v("mensaje"),
+    fuente: "pagina_web", canal: "formulario", consentimiento: true, ...tracking() };
+  const btn = $("formBtn"); btn.disabled = true; btn.textContent = "Enviando…";
+  const saved = await saveLead(lead);
+
+  const text = `Hola, soy ${lead.nombre} de ${lead.empresa}. Me interesa: ${lead.servicio}.\n` +
+    `Tipo de empresa: ${lead.tipo_empresa}\n` + (lead.web_redes ? `Web/redes: ${lead.web_redes}\n` : "") +
+    (lead.presupuesto ? `Presupuesto: ${lead.presupuesto}\n` : "") + `Correo: ${lead.correo}\nTel: ${lead.telefono}\n\n${lead.mensaje}`;
+  $("doneWa").href = waUrl(text);
+  [...f.querySelectorAll(".f,.consent")].forEach(x => x.hidden = true); btn.hidden = true;
+  $("doneTitle").textContent = saved ? "Solicitud recibida" : "Un paso más";
+  $("doneText").textContent = saved
+    ? `Gracias, ${lead.nombre.split(" ")[0]}. Te contactaremos en horario de oficina. Si prefieres avanzar ahora, escríbenos por WhatsApp.`
+    : "No pudimos registrar tu solicitud en línea. Envíala por WhatsApp con un toque: tus datos ya van escritos en el mensaje.";
+  $("formDone").hidden = false;
+});
+
+/* ---------- WhatsApp con registro ---------- */
+const dlg = $("waDlg");
+document.querySelectorAll("[data-wa]").forEach(b => b.addEventListener("click", () => {
+  $("waGo").hidden = true; $("waBtn").hidden = false; $("waMsg").hidden = true;
+  if (dlg.showModal) dlg.showModal(); else dlg.setAttribute("open", "");
+}));
+$("waClose").addEventListener("click", () => dlg.close());
+dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
+$("waForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  const nombre = $("waNombre").value.trim(), tel = $("waTel").value.trim(), servicio = $("waServicio").value;
+  if (!nombre) return show($("waMsg"), "Escribe tu nombre.");
+  if (digits(tel).length < 10) return show($("waMsg"), "Escribe tu WhatsApp con código de área.");
+  const btn = $("waBtn"); btn.disabled = true; btn.textContent = "Abriendo…";
+  await saveLead({ nombre, telefono: tel, servicio, fuente: "whatsapp", canal: "boton_whatsapp", consentimiento: true, ...tracking() });
+  const go = $("waGo");
+  go.href = waUrl(`Hola, soy ${nombre}. Vengo de la página web y me interesa: ${servicio}.`);
+  btn.hidden = true; btn.disabled = false; btn.textContent = "Continuar a WhatsApp";
+  go.hidden = false; go.focus();
+  try { go.click(); } catch (_) {}
+});
+</script>
+</body>
+</html>
