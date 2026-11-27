@@ -65,6 +65,7 @@ create trigger leads_stage_upd before update on leads for each row execute funct
 
 alter table leads enable row level security;
 alter table lead_stage_history enable row level security;
+revoke all on leads, lead_stage_history from anon, authenticated;
 -- Sin políticas para anon: la web no puede leer prospectos. El panel (Fase 2) añade las suyas.
 
 -- Única puerta de entrada pública.
@@ -110,4 +111,5 @@ begin
 end $$;
 
 revoke all on function create_lead(jsonb) from public;
+revoke all on function leads_track_stage() from public, anon, authenticated;
 grant execute on function create_lead(jsonb) to anon, authenticated;
