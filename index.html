@@ -300,6 +300,7 @@ dialog form{grid-template-columns:1fr;padding:26px 22px}
           <option>Menos de RD$15,000</option><option>RD$15,000 a RD$30,000</option><option>RD$30,000 a RD$60,000</option><option>Más de RD$60,000</option>
         </select></div>
       <div class="f full"><label for="mensaje">¿Qué necesitas lograr?</label><textarea id="mensaje" name="mensaje" required></textarea></div>
+      <input type="text" name="sitio" id="sitio" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
       <label class="consent" for="acepto"><input id="acepto" name="acepto" type="checkbox" required><span>Autorizo a Digital Impact Solutions a usar estos datos para contactarme sobre mi solicitud, conforme a la Ley 172-13 de protección de datos personales.</span></label>
       <p class="msg" id="formMsg" role="alert" hidden></p>
       <button class="btn btn-wine" type="submit" id="formBtn">Enviar solicitud</button>
@@ -375,8 +376,9 @@ $("clientList").innerHTML = CLIENTES.map(c =>
 const waUrl = text => `https://wa.me/${CFG.whatsapp}?text=${encodeURIComponent(text)}`;
 const digits = s => (s || "").replace(/\D/g, "");
 
-/* Guarda el prospecto en el embudo. Devuelve true solo si quedó guardado. */
-async function saveLead(lead) {
+/* Registra el prospecto: lo guarda en el embudo y avisa por correo a la agencia.
+   Devuelve true si al menos una de las dos cosas se logró. */
+async function saveDb(lead) {
   if (!CFG.supabaseUrl || !CFG.supabaseKey) return false;
   try {
     const r = await fetch(`${CFG.supabaseUrl}/rest/v1/rpc/create_lead`, {
@@ -386,6 +388,16 @@ async function saveLead(lead) {
     });
     return r.ok;
   } catch (_) { return false; }
+}
+async function notify(lead) {
+  try {
+    const r = await fetch("/api/lead", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(lead) });
+    return r.ok;
+  } catch (_) { return false; }
+}
+async function saveLead(lead) {
+  const [db, mail] = await Promise.all([saveDb(lead), notify(lead)]);
+  return db || mail;
 }
 function tracking() {
   let q = {};
@@ -406,7 +418,7 @@ $("leadForm").addEventListener("submit", async e => {
 
   const lead = { nombre: v("nombre"), empresa: v("empresa"), telefono: v("telefono"), correo: v("correo"), servicio: v("servicio"),
     tipo_empresa: v("tipo"), web_redes: v("web") || null, presupuesto: v("presupuesto") || null, mensaje: v("mensaje"),
-    fuente: "pagina_web", canal: "formulario", consentimiento: true, ...tracking() };
+    fuente: "pagina_web", canal: "formulario", consentimiento: true, sitio: f.elements.sitio.value, ...tracking() };
   const btn = $("formBtn"); btn.disabled = true; btn.textContent = "Enviando…";
   const saved = await saveLead(lead);
 
@@ -418,7 +430,7 @@ $("leadForm").addEventListener("submit", async e => {
   $("doneTitle").textContent = saved ? "Solicitud recibida" : "Un paso más";
   $("doneText").textContent = saved
     ? `Gracias, ${lead.nombre.split(" ")[0]}. Te contactaremos en horario de oficina. Si prefieres avanzar ahora, escríbenos por WhatsApp.`
-    : "No pudimos registrar tu solicitud en línea. Envíala por WhatsApp con un toque: tus datos ya van escritos en el mensaje.";
+    : "Para terminar, envíanos tu solicitud por WhatsApp: tus datos ya van escritos en el mensaje.";
   if (CFG.agendaLink) {
     $("doneAgenda").href = CFG.agendaLink; $("doneAgenda").hidden = false; $("doneAgendaNote").hidden = false;
     if (saved) {
@@ -428,7 +440,7 @@ $("leadForm").addEventListener("submit", async e => {
       // Sin registro en línea, WhatsApp va primero para no perder los datos.
       $("doneAgenda").className = "btn btn-ghost";
       $("doneWa").after($("doneAgenda"), $("doneAgendaNote"));
-      $("doneText").textContent = "No pudimos registrar tu solicitud en línea. Envíala por WhatsApp con un toque: tus datos ya van escritos en el mensaje. Después puedes agendar tu reunión.";
+      $("doneText").textContent = "Para terminar, envíanos tu solicitud por WhatsApp: tus datos ya van escritos en el mensaje. Después puedes agendar tu reunión.";
     }
   }
   $("formDone").hidden = false;

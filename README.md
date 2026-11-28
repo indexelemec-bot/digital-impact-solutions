@@ -8,3 +8,7 @@ Landing estática (HTML/CSS/JS, sin build). Fase 1 del plan web + CRM.
 
 Si el guardado falla, el formulario cae al respaldo: envía los datos por WhatsApp.
 La página lleva `noindex` hasta el lanzamiento.
+
+## Aviso por correo
+`api/lead.js` envía cada prospecto por correo con Resend. Requiere la variable `RESEND_API_KEY` en Vercel
+(opcionales: `LEAD_TO`, `LEAD_FROM`). Sin la llave responde 503 y la página usa el respaldo de WhatsApp.
