@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Digital Impact Solutions</title>
 <meta name="robots" content="noindex">
-<meta name="description" content="Agencia de marketing en Santo Domingo Este: manejo de redes sociales, publicidad digital, creación de contenido y diseño gráfico. Cotiza por WhatsApp.">
+<meta name="description" content="Agencia de marketing en Santo Domingo Este: manejo de redes sociales, publicidad digital, creación de contenido y diseño gráfico. Meta Ads y Google Ads. Cotiza por WhatsApp.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&family=DM+Sans:opsz,wght@9..40,400..700&display=swap" rel="stylesheet">
@@ -70,14 +70,15 @@ nav a:hover{opacity:1}
     repeating-linear-gradient(90deg,rgba(0,0,0,.34) 0 3px,rgba(0,0,0,0) 3px 11px,rgba(255,255,255,.05) 11px 13px,rgba(0,0,0,0) 13px 26px),
     radial-gradient(ellipse at 78% 38%,var(--wine-bright) 0%,var(--wine) 34%,var(--wine-deep) 78%);
   padding:84px 0 0}
-.hero-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:40px;align-items:end}
-.hero-copy{padding-bottom:84px;display:grid;gap:26px}
+.hero-grid{display:grid;justify-items:center;text-align:center}
+.hero-copy{padding-bottom:84px;display:grid;gap:26px;justify-items:center}
 .hero .lead{color:rgba(255,255,255,.88)}
-.cta-row{display:flex;flex-wrap:wrap;gap:12px}
-.hero-meta{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:.9rem;color:rgba(255,255,255,.78);padding-top:6px}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.hero-meta{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 22px;font-size:.9rem;color:rgba(255,255,255,.78);padding-top:6px}
 .hero-meta span::before{content:"";display:inline-block;width:6px;height:6px;background:#fff;margin-right:9px;vertical-align:middle}
-.hero-iso{justify-self:end;align-self:center;width:min(300px,100%);opacity:.94;padding-bottom:84px}
-@media(max-width:820px){.hero{padding-top:56px}.hero-grid{grid-template-columns:1fr}.hero-iso{display:none}.hero-copy{padding-bottom:60px}}
+.hero-iso{width:clamp(84px,13vw,132px);height:auto;margin-bottom:30px}
+.hero h1{max-width:16ch}
+@media(max-width:820px){.hero{padding-top:48px}.hero-copy{padding-bottom:60px}}
 
 /* servicios */
 .head{display:grid;gap:14px;margin-bottom:40px}
@@ -101,17 +102,18 @@ nav a:hover{opacity:1}
 /* clientes */
 .clients{background:var(--wine-deep);color:#fff;
   background-image:repeating-linear-gradient(90deg,rgba(0,0,0,.28) 0 3px,rgba(0,0,0,0) 3px 26px)}
-.client-list{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--line-inv)}
-.client{padding:30px 22px 30px 0;border-bottom:1px solid var(--line-inv);display:grid;gap:8px}
-.client b{font-family:var(--display);font-stretch:120%;font-weight:900;font-size:clamp(1.3rem,2.6vw,1.8rem);text-transform:uppercase;line-height:1.05}
-.client span{font-size:.92rem;color:rgba(255,255,255,.74)}
+.client-list{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;list-style:none;margin:0;padding:0}
+.client{display:grid;gap:10px;margin:0}
+.client img{width:100%;aspect-ratio:1;object-fit:cover;background:#fff}
+.client figcaption{font-size:.86rem;color:rgba(255,255,255,.8)}
 .clients .note{margin-top:26px;font-size:.95rem;color:rgba(255,255,255,.74);max-width:60ch}
-@media(max-width:820px){.client-list{grid-template-columns:1fr}}
+@media(max-width:820px){.client-list{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:460px){.client-list{grid-template-columns:repeat(2,1fr)}}
 
 /* leyni */
 .about{display:grid;grid-template-columns:.8fr 1.2fr;gap:52px;align-items:center}
 .about figure{margin:0;position:relative}
-.about figure img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 12%}
+.about figure img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 8%}
 .about figure::after{content:"";position:absolute;inset:14px -14px -14px 14px;border:2px solid var(--wine);z-index:-1}
 .about-copy{display:grid;gap:20px}
 .role{font-family:var(--display);font-stretch:112%;font-weight:600;font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:var(--wine)}
@@ -173,16 +175,17 @@ dialog form{grid-template-columns:1fr;padding:26px 22px}
       <a href="#nosotros">Nosotros</a>
       <a href="#cotizar">Cotizar</a>
     </nav>
-    <button class="btn btn-white" type="button" data-wa>WhatsApp</button>
+    <button class="btn btn-white" type="button" data-wa><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Z"/></svg>WhatsApp</button>
   </div>
 </header>
 
 <main>
 <div class="hero" id="inicio">
   <div class="wrap hero-grid">
+    <img class="hero-iso" src="img/iso-white.png" alt="">
     <div class="hero-copy">
       <p class="eyebrow">Agencia de marketing · Santo Domingo, RD</p>
-      <h1>Impulsamos marcas con estrategia y creatividad</h1>
+      <h1>Impulsamos marcas con estrategia y&nbsp;creatividad</h1>
       <p class="lead">Ayudamos a emprendedores y empresas a crecer en redes sociales, vender más y posicionar su marca con contenido creativo y publicidad enfocada en resultados.</p>
       <div class="cta-row">
         <a class="btn btn-white" href="#cotizar">Cotiza con nosotros</a>
@@ -193,7 +196,6 @@ dialog form{grid-template-columns:1fr;padding:26px 22px}
       </div>
       <div class="hero-meta"><span>Estrategia digital</span><span>Contenido</span><span>Publicidad</span></div>
     </div>
-    <img class="hero-iso" src="img/iso-white.png" alt="">
   </div>
 </div>
 
@@ -205,7 +207,7 @@ dialog form{grid-template-columns:1fr;padding:26px 22px}
     </div>
     <div class="services">
       <article class="svc"><span class="n">01</span><h3>Manejo de redes sociales</h3><p>Planificamos, publicamos y atendemos tus perfiles con un calendario mensual, para que tu marca esté presente sin que tengas que ocuparte tú.</p></article>
-      <article class="svc"><span class="n">02</span><h3>Publicidad digital</h3><p>Campañas en Meta Ads (Instagram y Facebook) con objetivo, público y presupuesto definidos, y un reporte de lo que generó cada peso invertido.</p></article>
+      <article class="svc"><span class="n">02</span><h3>Publicidad digital</h3><p>Campañas en Meta Ads (Instagram y Facebook) y Google Ads con objetivo, público y presupuesto definidos, y un reporte de lo que generó cada peso invertido.</p></article>
       <article class="svc"><span class="n">03</span><h3>Creación de contenido</h3><p>Ideas, guiones, fotos y video pensados para tu audiencia. Producimos las piezas que tu marca necesita para comunicar y vender.</p></article>
       <article class="svc"><span class="n">04</span><h3>Diseño gráfico</h3><p>Artes para redes, promociones y materiales de venta con una línea visual coherente en todo lo que publicas.</p></article>
       <article class="svc"><span class="n">05</span><h3>Branding</h3><p>Definimos cómo se ve y cómo habla tu marca: identidad, tono y lineamientos para que se reconozca en cualquier canal.</p></article>
@@ -263,7 +265,7 @@ dialog form{grid-template-columns:1fr;padding:26px 22px}
       <p class="lead">Completa el formulario y te contactamos para coordinar una reunión. La asesoría inicial no tiene costo.</p>
       <ul class="facts">
         <li><b>WhatsApp</b><span>(829) 264-4819</span></li>
-        <li><b>Correo</b><span><a href="mailto:digitalimpact@gmail.com">digitalimpact@gmail.com</a></span></li>
+        <li><b>Correo</b><span><a href="mailto:sdigitalimpact@gmail.com">sdigitalimpact@gmail.com</a></span></li>
         <li><b>Oficina</b><span>C. Club de Leones, Santo Domingo Este 11011</span></li>
         <li><b>Horario</b><span>Lunes a viernes, 9:00 a.m. a 6:00 p.m.<br>Sábados, 9:30 a.m. a 12:00 p.m.</span></li>
         <li><b>Redes</b><span><a href="https://www.instagram.com/digitalimpactsolutions_/" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.facebook.com/profile.php?id=61559086152989" target="_blank" rel="noopener">Facebook</a> · <a href="https://maps.app.goo.gl/VJ8LS2qaJoaXBFcH8" target="_blank" rel="noopener">Google Maps</a></span></li>
@@ -346,15 +348,17 @@ const CFG = {
   supabaseKey: "sb_publishable_do9Uhw99vEVhMQxmzTg-Bw_Ej1gL3HV"
 };
 const CLIENTES = [
-  { nombre: "Index Condo", trabajo: "Marketing y contenido" },
-  { nombre: "Yomagic Fiesta", trabajo: "Publicidad en Meta Ads" },
-  { nombre: "Delisid", trabajo: "Manejo de redes sociales" }
+  { nombre: "Óptica Flora", logo: "optica-flora.jpg" },
+  { nombre: "Embutidos Xue", logo: "embutidos-xue.jpg" },
+  { nombre: "Odisea Autospot", logo: "odisea-autospot.jpg" },
+  { nombre: "Rent a Car Odisea", logo: "rent-a-car-odisea.jpg" },
+  { nombre: "Colchones Sleep Well", logo: "colchones-sleep-well.jpg" }
 ];
 
 const $ = id => document.getElementById(id);
 $("yr").textContent = new Date().getFullYear();
 $("clientList").innerHTML = CLIENTES.map(c =>
-  `<div class="client"><b>${c.nombre}</b><span>${c.trabajo}</span></div>`).join("");
+  `<figure class="client"><img src="img/clientes/${c.logo}" alt="Logo de ${c.nombre}" loading="lazy" width="360" height="360"><figcaption>${c.nombre}</figcaption></figure>`).join("");
 
 const waUrl = text => `https://wa.me/${CFG.whatsapp}?text=${encodeURIComponent(text)}`;
 const digits = s => (s || "").replace(/\D/g, "");
