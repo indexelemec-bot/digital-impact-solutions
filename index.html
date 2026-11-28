@@ -104,7 +104,7 @@ nav a:hover{opacity:1}
   background-image:repeating-linear-gradient(90deg,rgba(0,0,0,.28) 0 3px,rgba(0,0,0,0) 3px 26px)}
 .client-list{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;list-style:none;margin:0;padding:0}
 .client{display:grid;gap:10px;margin:0}
-.client img{width:100%;aspect-ratio:1;object-fit:cover;background:#fff}
+.client img{width:100%;height:auto;aspect-ratio:1;object-fit:contain;background:#fff}
 .client figcaption{font-size:.86rem;color:rgba(255,255,255,.8)}
 .clients .note{margin-top:26px;font-size:.95rem;color:rgba(255,255,255,.74);max-width:60ch}
 @media(max-width:820px){.client-list{grid-template-columns:repeat(3,1fr)}}
@@ -343,6 +343,8 @@ dialog form{grid-template-columns:1fr;padding:26px 22px}
 /* ---------- Configuración ---------- */
 const CFG = {
   whatsapp: "18292644819",
+  // Enlace oficial de WhatsApp Business de la agencia (botones de WhatsApp).
+  whatsappLink: "https://wa.me/message/VVLLW7AZLSHTE1",
   // Llave pública de Supabase: solo permite llamar a create_lead().
   supabaseUrl: "https://xacsastytilvkqrsxrjw.supabase.co",
   supabaseKey: "sb_publishable_do9Uhw99vEVhMQxmzTg-Bw_Ej1gL3HV"
@@ -358,7 +360,7 @@ const CLIENTES = [
 const $ = id => document.getElementById(id);
 $("yr").textContent = new Date().getFullYear();
 $("clientList").innerHTML = CLIENTES.map(c =>
-  `<figure class="client"><img src="img/clientes/${c.logo}" alt="Logo de ${c.nombre}" loading="lazy" width="360" height="360"><figcaption>${c.nombre}</figcaption></figure>`).join("");
+  `<figure class="client"><img src="img/clientes/${c.logo}" alt="Logo de ${c.nombre}" loading="lazy" width="400" height="400"><figcaption>${c.nombre}</figcaption></figure>`).join("");
 
 const waUrl = text => `https://wa.me/${CFG.whatsapp}?text=${encodeURIComponent(text)}`;
 const digits = s => (s || "").replace(/\D/g, "");
@@ -426,7 +428,7 @@ $("waForm").addEventListener("submit", async e => {
   const btn = $("waBtn"); btn.disabled = true; btn.textContent = "Abriendo…";
   await saveLead({ nombre, telefono: tel, servicio, fuente: "whatsapp", canal: "boton_whatsapp", consentimiento: true, ...tracking() });
   const go = $("waGo");
-  go.href = waUrl(`Hola, soy ${nombre}. Vengo de la página web y me interesa: ${servicio}.`);
+  go.href = CFG.whatsappLink || waUrl(`Hola, soy ${nombre}. Vengo de la página web y me interesa: ${servicio}.`);
   btn.hidden = true; btn.disabled = false; btn.textContent = "Continuar a WhatsApp";
   go.hidden = false; go.focus();
   try { go.click(); } catch (_) {}
