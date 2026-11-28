@@ -421,8 +421,15 @@ $("leadForm").addEventListener("submit", async e => {
     : "No pudimos registrar tu solicitud en línea. Envíala por WhatsApp con un toque: tus datos ya van escritos en el mensaje.";
   if (CFG.agendaLink) {
     $("doneAgenda").href = CFG.agendaLink; $("doneAgenda").hidden = false; $("doneAgendaNote").hidden = false;
-    $("doneWa").className = "btn btn-ghost";
-    if (saved) $("doneText").textContent = `Gracias, ${lead.nombre.split(" ")[0]}. El siguiente paso es una reunión virtual para conocer tu marca.`;
+    if (saved) {
+      $("doneWa").className = "btn btn-ghost";
+      $("doneText").textContent = `Gracias, ${lead.nombre.split(" ")[0]}. El siguiente paso es una reunión virtual para conocer tu marca.`;
+    } else {
+      // Sin registro en línea, WhatsApp va primero para no perder los datos.
+      $("doneAgenda").className = "btn btn-ghost";
+      $("doneWa").after($("doneAgenda"), $("doneAgendaNote"));
+      $("doneText").textContent = "No pudimos registrar tu solicitud en línea. Envíala por WhatsApp con un toque: tus datos ya van escritos en el mensaje. Después puedes agendar tu reunión.";
+    }
   }
   $("formDone").hidden = false;
 });
