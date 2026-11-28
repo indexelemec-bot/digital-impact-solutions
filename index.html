@@ -115,7 +115,8 @@ nav a:hover{opacity:1}
 .about figure{margin:0;position:relative}
 .about figure img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 8%}
 .about figure::after{content:"";position:absolute;inset:14px -14px -14px 14px;border:2px solid var(--wine);z-index:-1}
-.about-copy{display:grid;gap:20px}
+.about-copy{display:grid;gap:16px}
+.about-copy p{max-width:62ch}
 .role{font-family:var(--display);font-stretch:112%;font-weight:600;font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:var(--wine)}
 .values{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:6px 0 0}
 .values li{border:1.5px solid var(--ink);padding:7px 13px;font-size:.84rem;font-weight:600}
@@ -144,6 +145,8 @@ form .btn{grid-column:1/-1}
 .done{grid-column:1/-1;display:grid;gap:16px;padding:14px 0}
 .done[hidden]{display:none}
 .done h3{font-size:1.4rem}
+.done .fine{font-size:.86rem;color:var(--mute);margin-top:-6px}
+.done .btn-ghost{border-color:var(--ink)}
 @media(max-width:820px){.form-grid{grid-template-columns:1fr;gap:34px}form{grid-template-columns:1fr;padding:24px 18px}}
 
 /* pie */
@@ -248,8 +251,11 @@ dialog form{grid-template-columns:1fr;padding:26px 22px}
     <div class="about-copy">
       <p class="role">CEO y estratega de marketing digital</p>
       <h2>Leyni Del Rosario</h2>
-      <p class="lead">Leyni fundó Digital Impact Solutions con una convicción: su trabajo es ayudar a otros a crecer. Desde la agencia acompaña a negocios y emprendedores a convertir ideas en marcas y objetivos en resultados.</p>
-      <p>Dirige la estrategia de cada cuenta y cuida que el cliente entienda qué se hace, por qué se hace y qué se logró. La meta de la agencia es ser una referencia del marketing digital en República Dominicana.</p>
+      <p class="lead">Fundadora de Digital Impact Solutions, una agencia de marketing digital que nace con la convicción de ayudar a las marcas a crecer con estrategia, creatividad e intención.</p>
+      <p>Junto a un equipo de profesionales, trabajamos para transformar ideas en marcas sólidas, creando estrategias que conectan con las personas y convierten objetivos en resultados.</p>
+      <p>Desde la dirección estratégica hasta la creación de contenido, cada integrante aporta su talento, compromiso y visión para construir soluciones que impulsen el crecimiento de nuestros clientes.</p>
+      <p>Creemos en el poder de las ideas, en el valor de las personas y en hacer marketing con propósito.</p>
+      <p>Nuestra meta es ser una referencia del marketing digital en República Dominicana, acompañando a marcas que desean crecer con claridad, estrategia y resultados honestos.</p>
       <ul class="values" aria-label="Valores de la agencia">
         <li>Claridad</li><li>Cercanía</li><li>Estrategia</li><li>Intención</li><li>Resultados honestos</li>
       </ul>
@@ -300,6 +306,8 @@ dialog form{grid-template-columns:1fr;padding:26px 22px}
       <div class="done" id="formDone" hidden>
         <h3 id="doneTitle">Solicitud recibida</h3>
         <p id="doneText"></p>
+        <a class="btn btn-wine" id="doneAgenda" target="_blank" rel="noopener" hidden>Agendar reunión virtual</a>
+        <p class="fine" id="doneAgendaNote" hidden>Dura 45 minutos. Eliges el día y la hora que te convengan, con al menos 24 horas de anticipación, y Leyni te contacta para confirmarla.</p>
         <a class="btn btn-wine" id="doneWa" target="_blank" rel="noopener">Continuar en WhatsApp</a>
       </div>
     </form>
@@ -345,6 +353,8 @@ const CFG = {
   whatsapp: "18292644819",
   // Enlace oficial de WhatsApp Business de la agencia (botones de WhatsApp).
   whatsappLink: "https://wa.me/message/VVLLW7AZLSHTE1",
+  // Página de reservas de Google Calendar de la agencia. Vacío = no se ofrece agenda.
+  agendaLink: "",
   // Llave pública de Supabase: solo permite llamar a create_lead().
   supabaseUrl: "https://xacsastytilvkqrsxrjw.supabase.co",
   supabaseKey: "sb_publishable_do9Uhw99vEVhMQxmzTg-Bw_Ej1gL3HV"
@@ -409,6 +419,11 @@ $("leadForm").addEventListener("submit", async e => {
   $("doneText").textContent = saved
     ? `Gracias, ${lead.nombre.split(" ")[0]}. Te contactaremos en horario de oficina. Si prefieres avanzar ahora, escríbenos por WhatsApp.`
     : "No pudimos registrar tu solicitud en línea. Envíala por WhatsApp con un toque: tus datos ya van escritos en el mensaje.";
+  if (CFG.agendaLink) {
+    $("doneAgenda").href = CFG.agendaLink; $("doneAgenda").hidden = false; $("doneAgendaNote").hidden = false;
+    $("doneWa").className = "btn btn-ghost";
+    if (saved) $("doneText").textContent = `Gracias, ${lead.nombre.split(" ")[0]}. El siguiente paso es una reunión virtual para conocer tu marca.`;
+  }
   $("formDone").hidden = false;
 });
 
