@@ -5,7 +5,7 @@
 //   LEAD_FROM       remitente de un dominio verificado en Resend
 
 const TO = process.env.LEAD_TO || "sdigitalimpact@gmail.com";
-const FROM = process.env.LEAD_FROM || "Web Digital Impact Solutions <notificaciones@admincondoplus.com>";
+const FROM = process.env.LEAD_FROM || "Web Digital Impact Solutions <notificaciones@digitalimpactsolutions.org>";
 
 const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const clip = (v, n) => String(v ?? "").trim().slice(0, n);
